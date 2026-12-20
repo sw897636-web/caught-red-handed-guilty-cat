@@ -186,15 +186,6 @@ def draw_room():
     polygon([(462, 90), (562, 90), (536, 48), (488, 48)], (58, 74, 88))
     disc(512, 100, 17, YELLOW)
     disc(512, 100, 34, YELLOW, alpha=70)
-    # faint window with moon, top left, outside the cone
-    rect(52, 92, 196, 268, (30, 48, 66))
-    rect(52, 92, 196, 100, INK)
-    rect(52, 260, 196, 268, INK)
-    rect(52, 92, 60, 268, INK)
-    rect(188, 92, 196, 268, INK)
-    rect(120, 92, 128, 268, INK)
-    disc(158, 140, 22, (232, 238, 245))
-    disc(148, 132, 19, (30, 48, 66))
 
 
 def draw_puddle_and_prints():
@@ -274,15 +265,15 @@ def draw_raised_paw():
 
 
 def draw_head():
-    # ears drooping down alongside the head: maximum guilt
-    polygon([(292, 252), (150, 330), (196, 512), (300, 452)], INK)
-    polygon([(288, 274), (176, 342), (212, 486), (292, 436)], CAT)
-    polygon([(272, 312), (206, 358), (228, 452), (278, 420)], PINK)
-    polygon([(618, 252), (760, 330), (714, 512), (610, 452)], INK)
-    polygon([(622, 274), (734, 342), (698, 486), (618, 436)], CAT)
-    polygon([(638, 312), (704, 358), (682, 452), (632, 420)], PINK)
     # head
     outlined_ellipse(455, 402, 262, 224, CAT, line=11)
+    # ears pinned flat sideways against the head: maximum guilt
+    polygon([(322, 272), (188, 316), (232, 452), (326, 430)], INK)
+    polygon([(316, 292), (212, 326), (246, 430), (318, 412)], CAT)
+    polygon([(300, 322), (240, 344), (260, 412), (302, 398)], PINK)
+    polygon([(588, 272), (722, 316), (678, 452), (584, 430)], INK)
+    polygon([(594, 292), (698, 326), (664, 430), (592, 412)], CAT)
+    polygon([(610, 322), (670, 344), (650, 412), (608, 398)], PINK)
     # forehead stripes
     for p0, p1 in (((400, 196), (406, 258)), ((455, 186), (455, 252)),
                    ((510, 196), (504, 258))):
@@ -299,22 +290,24 @@ def draw_head():
 
 
 def draw_face():
-    # huge eyes, pupils slid sideways toward the mug
+    # huge eyes, pupils slid hard sideways toward the mug: side-eye
     for cx in (362, 548):
         outlined_ellipse(cx, 404, 64, 80, WHITE, line=8)
-        ellipse(cx + 26, 412, 35, 48, BLACK)
-        disc(cx + 38, 388, 13, WHITE)
-        disc(cx + 16, 434, 7, WHITE)
+        ellipse(cx + 34, 416, 32, 45, BLACK)
+        disc(cx + 44, 394, 10, WHITE)
+        disc(cx + 24, 438, 6, WHITE)
     # worried brows, inner ends raised
     thick_line((292, 330), (424, 292), 17, INK)
     thick_line((618, 330), (486, 292), 17, INK)
     # nose and small trembling open mouth
     polygon([(428, 478), (482, 478), (455, 506)], INK)
     polygon([(434, 482), (476, 482), (455, 501)], PINK)
-    ellipse(455, 548, 30, 24, INK)
-    ellipse(455, 560, 19, 12, PINK)
-    polyline([(398, 534), (416, 524), (432, 534)], 7, INK)
-    polyline([(478, 534), (494, 524), (512, 534)], 7, INK)
+    # tight sheepish grin, wobbling, one fang showing
+    polyline([(402, 540), (428, 528), (455, 542), (482, 528), (508, 540)],
+             9, INK)
+    polygon([(474, 534), (492, 530), (484, 556)], WHITE)
+    thick_line((474, 534), (484, 556), 4, INK)
+    thick_line((492, 530), (484, 556), 4, INK)
     # whiskers, drooping
     for p0, p1 in (((330, 500), (196, 478)), ((332, 528), (204, 540)),
                    ((580, 500), (714, 478)), ((578, 528), (706, 540))):
@@ -330,53 +323,50 @@ def draw_face():
 
 def draw_mug_and_paw():
     # steam curls still rising: it only just happened
-    for x0 in (742, 812):
-        bezier((x0, 560), (x0 - 34, 512), (x0 + 34, 478), (x0 - 6, 424),
+    for x0 in (752, 824):
+        bezier((x0, 664), (x0 - 34, 616), (x0 + 34, 582), (x0 - 6, 528),
                13, WHITE, alpha=150)
-    # handle, up in the air on the far side
-    ellipse(918, 648, 52, 66, INK, rot=0.35)
-    ellipse(918, 648, 52, 66, RED_DARK, rot=0.35)
-    ellipse(920, 650, 30, 44, (104, 84, 62), rot=0.35)
-    # tipped mug body: a fat cylinder lying on its side, rounded base
-    ellipse(868, 687, 34, 80, INK, rot=0.28)
-    ellipse(868, 687, 27, 72, RED_DARK, rot=0.28)
-    polygon([(726, 566), (884, 610), (866, 764), (706, 716)], INK)
-    polygon([(734, 580), (872, 620), (856, 748), (718, 704)], RED)
-    polygon([(770, 596), (820, 608), (806, 736), (756, 724)],
+    # handle resting on the table on the far side
+    ellipse(918, 758, 52, 66, INK, rot=0.35)
+    ellipse(918, 758, 52, 66, RED_DARK, rot=0.35)
+    ellipse(920, 760, 30, 44, (104, 84, 62), rot=0.35)
+    # knocked-over mug lying on its side on the table, rounded base
+    ellipse(868, 797, 34, 80, INK, rot=0.28)
+    ellipse(868, 797, 27, 72, RED_DARK, rot=0.28)
+    polygon([(726, 676), (884, 720), (866, 874), (706, 826)], INK)
+    polygon([(734, 690), (872, 730), (856, 858), (718, 814)], RED)
+    polygon([(770, 706), (820, 718), (806, 846), (756, 834)],
              (232, 96, 84))
     # paw print stamped on the mug in cream
-    ellipse(800, 688, 20, 15, CREAM, rot=0.3)
+    ellipse(800, 798, 20, 15, CREAM, rot=0.3)
     for ox, oy in ((-24, -16), (-8, -24), (10, -24), (25, -14)):
-        ellipse(800 + ox, 688 + oy, 8, 10, CREAM, rot=0.3)
+        ellipse(800 + ox, 798 + oy, 8, 10, CREAM, rot=0.3)
     # open rim facing the cat, coffee still inside it
-    ellipse(720, 646, 50, 86, INK, rot=0.28)
-    ellipse(720, 646, 42, 78, (255, 226, 196), rot=0.28)
-    ellipse(724, 652, 32, 65, COFFEE, rot=0.28)
-    ellipse(718, 612, 12, 26, COFFEE_LIGHT, rot=0.28)
-    # the guilty arm: paw still hooked over the top of the rim, rim showing
-    thick_line((598, 668), (692, 612), 84, INK)
-    thick_line((598, 668), (692, 612), 66, CAT)
-    outlined_ellipse(700, 602, 52, 42, CAT, line=9, rot=0.3)
-    for tx, ty in ((676, 572), (706, 564), (734, 574)):
+    ellipse(720, 756, 50, 86, INK, rot=0.28)
+    ellipse(720, 756, 42, 78, (255, 226, 196), rot=0.28)
+    ellipse(724, 762, 32, 65, COFFEE, rot=0.28)
+    ellipse(718, 722, 12, 26, COFFEE_LIGHT, rot=0.28)
+    # the guilty arm: paw still resting on top of the fallen mug
+    thick_line((598, 668), (694, 700), 84, INK)
+    thick_line((598, 668), (694, 700), 66, CAT)
+    outlined_ellipse(704, 694, 52, 42, CAT, line=9, rot=0.3)
+    for tx, ty in ((680, 664), (710, 656), (738, 666)):
         ellipse(tx, ty, 15, 19, CAT)
         ellipse(tx, ty - 4, 7, 9, PINK)
-    thick_line((660, 612), (696, 598), 6, INK)
-    thick_line((668, 636), (702, 624), 6, INK)
-    # coffee arc, caught mid-pour, plus flying droplets
-    bezier((706, 700), (648, 748), (636, 812), (664, 872), 30, COFFEE)
-    bezier((706, 700), (648, 748), (636, 812), (664, 872), 13,
+    thick_line((664, 704), (700, 690), 6, INK)
+    thick_line((672, 728), (706, 716), 6, INK)
+    # coffee still spilling from the rim into the puddle, mid-flow
+    bezier((700, 806), (652, 832), (642, 856), (664, 884), 28, COFFEE)
+    bezier((700, 806), (652, 832), (642, 856), (664, 884), 12,
            COFFEE_LIGHT)
-    for cx, cy, r in ((618, 724, 12), (596, 782, 9), (706, 770, 10),
-                      (742, 824, 8), (624, 844, 8), (770, 716, 7)):
+    for cx, cy, r in ((618, 796, 11), (596, 846, 9), (748, 856, 8),
+                      (624, 876, 8), (776, 812, 7)):
         disc(cx, cy, r, COFFEE)
         disc(cx - r * 0.3, cy - r * 0.3, r * 0.32, COFFEE_LIGHT)
     # splash crown where the stream lands
-    for p0, p1 in (((664, 876), (632, 838)), ((676, 874), (676, 830)),
-                   ((690, 876), (722, 842))):
+    for p0, p1 in (((664, 884), (636, 850)), ((678, 882), (680, 842)),
+                   ((692, 884), (720, 854))):
         thick_line(p0, p1, 11, COFFEE)
-    # one startled exclamation spark above the paw
-    thick_line((648, 540), (630, 496), 13, YELLOW)
-    disc(624, 478, 9, YELLOW)
 
 
 LETTERS = {
