@@ -265,15 +265,15 @@ def draw_raised_paw():
 
 
 def draw_head():
+    # ears pinned flat sideways, tips sticking out past the head
+    polygon([(318, 252), (118, 392), (322, 486)], INK)
+    polygon([(310, 282), (152, 392), (314, 456)], CAT)
+    polygon([(292, 322), (196, 392), (294, 430)], PINK)
+    polygon([(592, 252), (792, 392), (588, 486)], INK)
+    polygon([(600, 282), (758, 392), (596, 456)], CAT)
+    polygon([(618, 322), (714, 392), (616, 430)], PINK)
     # head
     outlined_ellipse(455, 402, 262, 224, CAT, line=11)
-    # ears pinned flat sideways against the head: maximum guilt
-    polygon([(322, 272), (188, 316), (232, 452), (326, 430)], INK)
-    polygon([(316, 292), (212, 326), (246, 430), (318, 412)], CAT)
-    polygon([(300, 322), (240, 344), (260, 412), (302, 398)], PINK)
-    polygon([(588, 272), (722, 316), (678, 452), (584, 430)], INK)
-    polygon([(594, 292), (698, 326), (664, 430), (592, 412)], CAT)
-    polygon([(610, 322), (670, 344), (650, 412), (608, 398)], PINK)
     # forehead stripes
     for p0, p1 in (((400, 196), (406, 258)), ((455, 186), (455, 252)),
                    ((510, 196), (504, 258))):
